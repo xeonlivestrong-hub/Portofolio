@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Page</title>
+
+<style>
+
+/* ===== TOGGLE ===== */
+.toggle {
+  width: 50px;
+  height: 25px;
+  background: orange;
+  border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+}
+
+.toggle::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: black;
+  border-radius: 50%;
+  top: 2.5px;
+  left: 3px;
+  transition: 0.3s;
+}
+
+body.light .toggle::before {
+  transform: translateX(25px);
+  background: white;
+}
+
+/* ===== LIGHT MODE ===== */
+body.light {
+  background: #fff;
+  color: #000;
+}
+
+body.light .navbar {
+  background: rgba(255,255,255,0.7);
+}
+
+body.light .navbar nav a {
+  color: #000;
+}
+
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  padding-top: 90px;
+}
+
+/* ===== PARTICLES ===== */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.particles span {
+  position: absolute;
+  bottom: -50px;
+  width: 5px;
+  height: 5px;
+  background: rgb(69, 9, 129);
+  border-radius: 50%;
+  animation: naik 10s linear infinite;
+}
+
+@keyframes naik {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 50px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: orange;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.navbar nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #fff;
+  transition: 0.3s;
+  position: relative;
+}
+
+.navbar nav a:hover {
+  color: orange;
+}
+
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: orange;
+  transition: 0.3s;
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.menu-btn span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #fff;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+.menu-btn.open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.menu-btn.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn.open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 200px; /* jarak antar kolom */
+  padding: 80px 50px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 10px; /* ruang tiap kolom */
+}
+
+.column img {
+  width: 220px;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.column img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+  display: block;
+  margin: 40px auto;
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 12px;
+}
+
+.close {
+  position: absolute;
+  top: 30px;
+  right: 50px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .navbar {
+    padding: 15px 20px;
+    justify-content: space-between;
+  }
+
+  .menu-btn {
+    display: flex;
+  }
+
+  .navbar nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    padding: 15px 20px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    width: auto;
+    min-width: 180px;
+    max-width: 260px;
+    backdrop-filter: blur(12px);
+  }
+
+  .navbar nav.open {
+    display: flex;
+  }
+
+  .navbar nav a {
+    margin: 10px 0;
+    font-size: 14px;
+    width: auto;
+    text-align: right;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<header class="navbar">
+  <div class="logo">PORTOFOLIO</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#intro">Intro</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#project">Project</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="menu-btn" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="toggle">🌙</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="column">
+    <img src="foto/IMG-20260325-WA0093.jpg.jpeg">
+    <img src="foto/IMG-20260325-WA0042.jpg.jpeg">
+    <img src="foto/DSC05944 (1).jpg.jpeg">
+  </div>
+
+  <div class="column">
+    <img src="foto/IMG-20260325-WA0220.jpg.jpeg">
+    <img src="foto/RHN01088.jpg (1).jpeg">
+    <img src="foto/IMG-20260326-WA0101.jpg.jpeg">
+  </div>
+
+  <div class="column">
+    <img src="foto/IMG-20260219-WA0005.jpg.jpeg">
+    <img src="foto/RHN01072.jpg.jpeg">
+    <img src="foto/RHN01091.jpg.jpeg">
+  </div>
+
+</div>
+
+<div class="modal" id="imgModal">
+  <span class="close">&times;</span>
+  <img class="modal-content" id="modalImg">
+</div>
+
+<script>
+
+// PARTICLES
+const particles = document.querySelector('.particles');
+
+for (let i = 0; i < 30; i++) {
+  let span = document.createElement('span');
+  span.style.left = Math.random() * 100 + "vw";
+  span.style.animationDuration = (5 + Math.random() * 10) + "s";
+  span.style.width = span.style.height = (2 + Math.random() * 4) + "px";
+  particles.appendChild(span);
+}
+
+// MODE
+if (localStorage.getItem("mode") === "light") {
+  document.body.classList.add("light");
+}
+
+// TOGGLE
+const toggle = document.querySelector('.toggle');
+const menuBtn = document.querySelector('.menu-btn');
+const nav = document.querySelector('.navbar nav');
+
+toggle.addEventListener('click', () => {
+  document.body.classList.toggle('light');
+  toggle.textContent = document.body.classList.contains("light") ? "☀️" : "🌙";
+
+  localStorage.setItem(
+    "mode",
+    document.body.classList.contains("light") ? "light" : "dark"
+  );
+});
+
+if (menuBtn && nav) {
+  menuBtn.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    menuBtn.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.navbar nav a').forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuBtn.classList.remove('open');
+    });
+  });
+}
+
+// MODAL
+const modal = document.getElementById("imgModal");
+const modalImg = document.getElementById("modalImg");
+const images = document.querySelectorAll(".column img");
+const closeBtn = document.querySelector(".close");
+
+images.forEach(img => {
+  img.addEventListener("click", () => {
+    modal.style.display = "block";
+    modalImg.src = img.src;
+  });
+});
+
+closeBtn.onclick = () => modal.style.display = "none";
+
+modal.onclick = (e) => {
+  if (e.target === modal) modal.style.display = "none";
+};
+
+</script>
+
+</body>
+</html>

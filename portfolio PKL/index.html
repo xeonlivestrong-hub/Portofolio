@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  /* ===== LIGHT DARK MODE FIX ===== */
+body {
+  transition: background 0.4s, color 0.4s;
+}
+
+body.light {
+  background: #fff;
+  color: #000;
+}
+
+body.light .navbar {
+  background: rgba(255,255,255,0.7);
+}
+
+body.light .navbar nav a {
+  color: #000;
+}
+
+body.light .project-left p,
+body.light .intro-text p,
+body.light .about-text p,
+body.light .contact-text p {
+  color: #555;
+}
+
+body.light .big-text {
+  color: #111;
+}
+
+body.light .particles span {
+  background: orange;
+}
+  .fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s;
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+  body.light {
+  background: #fff;
+  color: #000;
+}
+
+body.light .navbar {
+  background: rgba(255,255,255,0.7);
+}
+
+body.light .navbar nav a {
+  color: #000;
+}
+
+body.light .contact-text p,
+body.light .intro-text p,
+body.light .about-text p,
+body.light .project-left p {
+  color: #555;
+}
+.toggle {
+  width: 50px;
+  height: 25px;
+  background: orange;
+  border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+}
+.toggle {
+  width: 50px;
+  height: 25px;
+  background: orange;
+  border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+}
+
+.toggle::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: black;
+  border-radius: 50%;
+  top: 2.5px;
+  left: 3px;
+  transition: 0.3s;
+}
+
+body.light .toggle {
+  background: #ddd;
+}
+
+body.light .toggle::before {
+  transform: translateX(25px);
+  background: white;
+}
+
+/* PARTIKEL */
+.particles span {
+  position: absolute;
+  bottom: -50px;
+  width: 5px;
+  height: 5px;
+  background: rgb(69, 9, 129);
+  border-radius: 50%;
+  animation: naik 10s linear infinite;
+}
+
+/* ANIMASI NAIK */
+@keyframes naik {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+  /* CONTACT / GET IN TOUCH */
+.contact {
+  padding: 120px 80px;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+}
+
+.contact-left h1 {
+  font-size: 90px;
+  font-weight: 900;
+  margin-bottom: 50px;
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 80px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 15px;
+}
+
+.contact-icon {
+  width: 45px;
+  height: 45px;
+  background: orange;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-icon i {
+  color: black;
+}
+
+.contact-text h4 {
+  font-size: 14px;
+}
+
+.contact-text p {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.contact-right img {
+  width: 500px;
+  border-radius: 20px;
+}
+
+/* ICON BAWAH */
+.contact-bottom {
+  margin-top: 40px;
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 25px;
+  height: 25px;
+  background: orange;
+  border-radius: 50%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-right img {
+    width: 100%;
+  }
+}
+* {  
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  padding-top: 90px;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  color: orange;
+  font-weight: bold;
+}
+
+.navbar nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.navbar nav a:hover {
+  color: orange;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.menu-btn span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #fff;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+.menu-btn.open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.menu-btn.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn.open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+.toggle {
+  width: 50px;
+  height: 25px;
+  background: orange;
+  border-radius: 20px;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  text-align: center;
+  height: 100vh;
+}
+
+.big-text {
+  position: absolute;
+  top: 41%;
+  left: 50%;
+  transform: translate(-50%, -50%) scaleY(1.6);
+  font-size: 180px;
+  font-weight: 900;
+  letter-spacing: 10px;
+}
+
+.creative {
+  position: absolute;
+  top: 23%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: orange;
+  font-size: 50px;
+  font-family: cursive;
+}
+
+.hero-img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 550px;
+  filter: drop-shadow(0 0 25px rgba(255,165,0,0.6));
+}
+
+.left-text {
+  position: absolute;
+  left: 50px;
+  bottom: 100px;
+}
+
+.right-text {
+  position: absolute;
+  right: 50px;
+  bottom: 100px;
+}
+
+.social {
+  position: absolute;
+  left: 50px;
+  bottom: 50px;
+  color: orange;
+}
+
+.username {
+  position: absolute;
+  right: 50px;
+  bottom: 50px;
+  color: orange;
+}
+
+/* INTRO */
+.intro {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+}
+
+.intro-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 60px;
+}
+
+.intro-images {
+  position: relative;
+  width: 40%;
+  margin-top: -100px;
+}
+
+.img-left {
+  height: 420px;
+  border-radius: 160px;
+}
+
+.img-right {
+  height: 400px;
+  border-radius: 170px;
+  position: absolute;
+  left: 240px;
+  top: 130px;
+  opacity: 1;
+  filter: none;
+}
+
+.intro-text {
+  width: 50%;
+}
+
+.intro-text h1 {
+  font-size: 70px;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.intro-text p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #ccc;
+}
+
+/* ABOUT */
+.about {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+}
+
+.about-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.about-text {
+  width: 50%;
+}
+
+.about-text h1 {
+  font-size: 100px;
+  font-weight: 900;
+  line-height: 1.8; /* 🔥 ini yang bikin renggang */
+}
+
+.about-text p {
+  font-size: 20px;
+  color: #ccc;
+  line-height: 1,8; /* 🔥 ini bikin teks lebih renggang */
+}
+
+.about-image img {
+  width: 350px;
+  border-radius: 20px;
+}
+
+/* EDUCATION */
+.education {
+  padding: 100px 80px;
+}
+
+.education-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.education h1 {
+  font-size: 90px;
+  font-weight: 900;
+}
+
+.education img {
+  width: 650px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.edu-list {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 80px;
+}
+
+.edu-item {
+  width: 30%;
+}
+
+.year {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.school {
+  color: orange;
+  font-weight: bold;
+}
+
+.place {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+/* PROJECT */
+.project {
+  padding: 100px 80px;
+}
+
+.project-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+}
+
+.project-left {
+  width: 50%;
+}
+
+.project-left h1 {
+  font-size: 90px;
+  font-weight: 900;
+  line-height: 100px;
+}
+
+.project-left p {
+  margin-top: 30px;
+  font-size: 20px;
+  color: #ccc;
+  line-height: 35px;
+}
+
+.project-right img {
+  width: 600px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.project-right video {
+  width: 600px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* 🔥 PROJECT EXPERIENCE */
+.project-exp {
+  padding: 120px 80px;
+  text-align: center;
+}
+
+.project-title {
+  font-size: 120px;
+  font-weight: 900;
+  margin-bottom: 80px;
+  letter-spacing: 5px;
+}
+
+.project-exp-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.project-card {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* 🔥 FIX BIAR TULISAN SEJAJAR */
+.project-card h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  font-weight: 600;
+  height: 30px;
+}
+
+.project-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: 0.4s;
+}
+
+.project-card img:hover {
+  transform: scale(1.08);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .intro-container,
+  .about-container,
+  .edu-list,
+  .project-container,
+  .project-exp-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .intro-text,
+  .about-text,
+  .project-left {
+    width: 100%;
+  }
+
+  .project-right img {
+    width: 100%;
+    height: 200px;
+  }
+  
+  /* 🔥 NEON ICON EFFECT */
+.contact-icon {
+  width: 45px;
+  height: 45px;
+  background: orange;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s;
+  box-shadow: 0 0 10px orange;
+}
+
+.contact-icon i {
+  color: black;
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.contact-item:hover .contact-icon {
+  box-shadow: 
+    0 0 10px orange,
+    0 0 20px orange,
+    0 0 40px orange;
+  transform: scale(1.1);
+}
+
+.contact-item:hover i {
+  color: #000;
+}
+}
+@media (max-width: 768px) {
+
+  body {
+    padding-top: 70px;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    padding: 15px 20px;
+    justify-content: space-between;
+  }
+
+  .menu-btn {
+    display: flex;
+  }
+
+  .navbar nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+    padding: 15px 20px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    width: auto;
+    min-width: 180px;
+    max-width: 260px;
+    backdrop-filter: blur(12px);
+  }
+
+  .navbar nav.open {
+    display: flex;
+  }
+
+  .navbar nav a {
+    margin: 10px 0;
+    font-size: 14px;
+    width: auto;
+    text-align: right;
+  }
+
+  .nav-actions {
+    gap: 10px;
+  }
+
+  /* HERO */
+  .big-text {
+    font-size: 60px;
+    letter-spacing: 3px;
+  }
+
+  .creative {
+    font-size: 25px;
+    top: 30%;
+  }
+
+  .hero-img {
+    height: 280px;
+  }
+
+  .left-text,
+  .right-text {
+    display: none; /* biar gak numpuk */
+  }
+
+  /* INTRO */
+  .intro {
+    padding: 40px 20px;
+  }
+
+  .intro-container {
+    flex-direction: column;
+  }
+
+  .intro-images {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .img-left,
+  .img-right {
+    position: static;
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+  }
+
+  .intro-text {
+    width: 100%;
+  }
+
+  .intro-text h1 {
+    font-size: 40px;
+  }
+
+  .intro-text p {
+    font-size: 14px;
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 40px 20px;
+  }
+
+  .about-container {
+    flex-direction: column;
+  }
+
+  .about-text {
+    width: 100%;
+  }
+
+  .about-text h1 {
+    font-size: 50px;
+  }
+
+  .about-image img {
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  /* EDUCATION */
+  .education {
+    padding: 40px 20px;
+  }
+
+  .education-header {
+    flex-direction: column;
+  }
+
+  .education h1 {
+    font-size: 50px;
+  }
+
+  .education img {
+    width: 100%;
+    height: auto;
+  }
+
+  .edu-list {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .edu-item {
+    width: 100%;
+  }
+
+  /* PROJECT */
+  .project {
+    padding: 40px 20px;
+  }
+
+  .project-container {
+    flex-direction: column;
+  }
+
+  .project-left {
+    width: 100%;
+  }
+
+  .project-left h1 {
+    font-size: 50px;
+    line-height: 60px;
+  }
+
+  .project-right video {
+    width: 100%;
+    height: auto;
+  }
+
+  /* PROJECT CARD */
+  .project-exp {
+    padding: 60px 20px;
+  }
+
+  .project-title {
+    font-size: 50px;
+  }
+
+  .project-exp-container {
+    justify-content: center;
+  }
+
+  .project-card {
+    width: 100%;
+    align-items: center;
+  }
+
+  .project-card img {
+    height: 200px;
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 40px 20px;
+  }
+
+  .contact-left h1 {
+    font-size: 50px;
+  }
+
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-right img {
+    width: 100%;
+  }
+
+}
+</style>
+</head>
+
+<body>
+  <div class="particles"></div>
+
+<header class="navbar">
+  <div class="logo">PORTOFOLIO</div>
+  <nav class="nav-links">
+    <a href="#">Home</a>
+    <a href="#intro">Intro</a>
+    <a href="#about">About</a>
+    <a href="#project">Project</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="menu-btn" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="toggle">🌙</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 class="big-text">PORTOFOLIO</h1>
+  <h2 class="creative">Creative</h2>
+  <p class="left-text">Creative Portofolio</p>
+  <p class="right-text">Presented By: gikkk</p>
+  <img src="foto/IMG-20260325-WA0042_2.jpg-removebg-preview.png" class="hero-img">
+  <div class="social">● ▶</div>
+  <div class="username">@gyyy__09</div>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="intro">
+  <div class="intro-container">
+    <div class="intro-images">
+      <img src="foto/RHN01063.JPG.jpeg" class="img-left">
+      <img src="foto/IMG-20260325-WA0220.jpg.jpeg" class="img-right">
+    </div>
+    <div class="intro-text">
+      <h1>INTRODUCTION</h1>
+      <p>Hallo, saya Dewa Nyoman Eggy Kurniawan,siswa berusia 17 tahun dari SMK TI Bali Global Badung. Saya memiliki ketertarikan dalam mengedit foto untuk kebutuhan personal, dan berpengalaman dalam bidang pengeditan vidio, saya juga beberapa kali menjadi editor vidio di sebuah vendor fotografer yang bernama Kala Visual Bali. Serta kemampuan dasar dalam desain grafis, seperti pembuatan logo dan poster, yang saya lakukan untuk terus mengembangkan keterampilan, selain itu, di bidang pengembangan web, saya telah mampu membuat website melalui berbagai project yang dikerjakan di sekolah.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-container">
+    <div class="about-text">
+      <h1>ABOUT ME</h1>
+      <p>"Halo! Saya adalah siswa RPL di SMK TI Bali Global Badung yang sedang mendalami dunia digital dari dua sisi: Logic dan Art. Sebagai calon pengembang perangkat lunak, saya hobi menyusun baris kode untuk membangun website. Namun, sisi kreatif saya juga tersalurkan melalui desain, editing foto, dan editing video</p>
+    </div>
+    <div class="about-image">
+      <img src="foto/JYA03465.JPG.jpeg">
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education">
+  <div class="education-header">
+    <h1>EDUCATION</h1>
+    <img src="foto/RHN010633.JPG.jpeg">
+  </div>
+
+  <div class="edu-list">
+    <div class="edu-item">
+      <div class="year">2014 - 2020</div>
+      <div class="school">SD 1</div>
+      <div class="place">TIBUBENENG</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="year">2020 - 2023</div>
+      <div class="school">SMAN 2</div>
+      <div class="place">KUTA UTARA</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="year">2023 - SEKARANG</div>
+      <div class="school">SMK TI</div>
+      <div class="place">BALI GLOBAL BADUNG</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section class="project" id="project">
+  <div class="project-container">
+    <div class="project-left">
+      <h1>PROJECT<br>PORTOFOLIO</h1>
+      <p>
+        Berpengalaman dalam mengembangkan website untuk promosi,
+        desain logo dan poster, editing foto untuk keperluan personal
+        dan editing video untuk keperluan komersil
+      </p>
+    </div>
+
+    <div class="project-right">
+    <video autoplay muted loop playsinline>
+    <source src="vidio/portofolio(1).mp4" type="video/mp4">
+  </video>
+</div>
+</section>
+
+<!-- PROJECT EXPERIENCE -->
+<section class="project-exp">
+  <h1 class="project-title">PROJECT EXPERIENCE</h1>
+
+  <div class="project-exp-container">
+    <div class="project-card">
+    <h3>Website</h3>
+    <a href="website.html">
+    <img src="foto/WhatsApp Image 2026-04-12 at 10.05.25 (1).jpeg">
+   </a>
+   </div>
+
+    <div class="project-card">
+     <h3>Desain</h3>
+     <a href="design.html">
+     <img src="foto/WhatsApp Image 2026-04-12 at 10.05.25.jpeg">
+    </a>
+    </div>
+
+    <div class="project-card">
+     <h3>Editing vidio</h3>
+     <a href="video.html">
+     <img src="foto/WhatsApp Image 2026-04-12 at 10.05.26.jpeg">
+    </a>
+    </div>
+
+    <div class="project-card">
+     <h3>Editing foto</h3>
+     <a href="photo.html">
+     <img src="foto/WhatsApp Image 2026-04-12 at 10.05.26 (1).jpeg">
+    </a>
+    </div>
+</section>
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-container">
+
+    <!-- LEFT -->
+    <div class="contact-left">
+      <h1>GET IN TOUCH</h1>
+
+      <div class="contact-info">
+
+       <div class="contact-item">
+        <a href="mailto:hello@reallygreatsite.com">
+        <div class="contact-icon">
+        <i class="fa-solid fa-envelope"></i>
+      </div>
+      </a>
+        <div class="contact-text">
+        <h4>Email</h4>
+        <p>dewaeggy09@gmail.com</p>
+       </div>
+       </div>
+
+       <div class="contact-item">
+        <a href="https://www.tiktok.com/@vizeroo_" target="_blank">
+        <div class="contact-icon">
+        <i class="fa-brands fa-tiktok"></i>
+      </div>
+      </a>
+      <div class="contact-text">
+       <h4>Tiktok</h4>
+       <p>@vizeroo_</p>
+      </div>
+      </div>
+
+        <div class="contact-item">
+          <a href="https://instagram.com/gyyy__09" target="_blank">
+          <div class="contact-icon">
+          <i class="fa-brands fa-instagram"></i>
+        </div>
+        </a>
+        <div class="contact-text">
+          <h4>Instagram</h4>
+         <p>gyyy__09</p>
+        </div>
+        </div>
+
+        <div class="contact-item">
+         <a href="tel:089670083459">
+         <div class="contact-icon">
+         <i class="fa-solid fa-phone"></i>
+        </div>
+        </a>
+        <div class="contact-text">
+        <h4>Phone</h4>
+        <p>089670083459</p>
+      </div>
+      </div>
+
+      </div>
+
+      <div class="contact-bottom">
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="contact-right">
+      <img src="foto/IMG-20260326-WA06837.jpg.jpeg">
+    </div>
+
+  </div>
+</section>
+<script>
+const particles = document.querySelector('.particles');
+const toggle = document.querySelector('.toggle');
+const menuBtn = document.querySelector('.menu-btn');
+const nav = document.querySelector('.navbar nav');
+const body = document.body;
+
+// LOAD MODE
+if (localStorage.getItem("theme") === "light") {
+  body.classList.add("light");
+}
+
+// KLIK MODE
+toggle.addEventListener('click', () => {
+  body.classList.toggle('light');
+
+  if (body.classList.contains("light")) {
+    localStorage.setItem("theme", "light");
+  } else {
+    localStorage.setItem("theme", "dark");
+  }
+});
+
+// MENU MOBILE
+menuBtn.addEventListener('click', () => {
+  nav.classList.toggle('open');
+  menuBtn.classList.toggle('open');
+});
+
+document.querySelectorAll('.navbar nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>
